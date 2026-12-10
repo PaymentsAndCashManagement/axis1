@@ -352,11 +352,10 @@ public class ManagedMemoryDataSource implements javax.activation.DataSource {
     }
 
     protected void finalize() throws Throwable {
-
-        if (null != cachediskstream) {    // close the disk cache.
-            cachediskstream.close();
-
-            cachediskstream = null;
+        try {
+            delete();
+        } finally {
+            super.finalize();
         }
     }
 
@@ -398,23 +397,21 @@ public class ManagedMemoryDataSource implements javax.activation.DataSource {
                     cachediskstream = new java.io.BufferedOutputStream(
                             new java.io.FileOutputStream(diskCacheFile));
 
-                    int listsz = ml.size();
-
                     // Write out the entire memory held store to disk.
                     for (java.util.Iterator it = ml.iterator();
                          it.hasNext();) {
                         byte[] rbuf = (byte[]) it.next();
-                        int bwrite = (listsz-- == 0)
+                        int bwrite = !it.hasNext()
                                 ? currentMemoryBufSz
                                 : rbuf.length;
 
                         cachediskstream.write(rbuf, 0, bwrite);
+                    }
 
-                        if (closed) {
-                            cachediskstream.close();
+                    if (closed) {
+                        cachediskstream.close();
 
-                            cachediskstream = null;
-                        }
+                        cachediskstream = null;
                     }
 
                     memorybuflist = null;

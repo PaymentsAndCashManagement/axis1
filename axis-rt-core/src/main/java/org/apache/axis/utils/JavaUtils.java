@@ -306,6 +306,9 @@ public class JavaUtils
                     DataHandler handler = null;
                     if (arg instanceof AttachmentPart) {
                         handler = ((AttachmentPart) arg).getDataHandler();
+                        if (destClass == DataHandler.class || destClass == Source.class) {
+                            ((AttachmentPart) arg).detachAttachmentFile();
+                        }
                     }
                     else if (arg instanceof DataHandler) {
                         handler = (DataHandler) arg;

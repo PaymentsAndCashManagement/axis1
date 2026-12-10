@@ -57,6 +57,16 @@ public class AttachmentUtils {
     }
 
     /**
+     * Transfer the attachment file's lifetime to the returned data handler.
+     */
+    public static DataHandler getDetachedActivationDataHandler(Part part)
+            throws AxisFault {
+        DataHandler handler = getActivationDataHandler(part);
+        ((AttachmentPart) part).detachAttachmentFile();
+        return handler;
+    }
+
+    /**
      * Determine if an object is to be treated as an attchment.
      *
      * @param value the value that is to be determined if
