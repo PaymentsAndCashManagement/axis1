@@ -35,11 +35,11 @@
             <artifactId>axis-rt-core</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <dependency>
+        <!--dependency>
             <groupId>${project.groupId}</groupId>
             <artifactId>axis-rt-databinding-castor</artifactId>
             <version>${project.version}</version>
-        </dependency>
+        </dependency-->
         <dependency>
             <groupId>${project.groupId}</groupId>
             <artifactId>axis-rt-jws</artifactId>
@@ -82,8 +82,8 @@
                                     <!-- Please keep src/site/xdoc/artifacts.xml in sync with this list -->
                                     <include>${project.groupId}:axis-rt-compat</include>
                                     <include>${project.groupId}:axis-rt-core</include>
-                                    <include>${project.groupId}:axis-rt-databinding-castor</include>
-                                    <include>${project.groupId}:axis-rt-databinding-xmlbeans</include>
+                                    <!--include>${project.groupId}:axis-rt-databinding-castor</include>
+                                    <include>${project.groupId}:axis-rt-databinding-xmlbeans</include-->
                                     <include>${project.groupId}:axis-rt-management</include>
                                     <include>${project.groupId}:axis-rt-jws</include>
                                     <include>${project.groupId}:axis-rt-provider-bsf</include>

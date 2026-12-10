@@ -63,7 +63,8 @@
         <dependency>
             <groupId>xerces</groupId>
             <artifactId>xercesImpl</artifactId>
-            <version>2.6.2</version>
+            <!-- Xerces 2.12.2 requires Java 7 or later at runtime. -->
+            <version>2.12.2</version>
         </dependency>
         <dependency>
             <groupId>xerces</groupId>

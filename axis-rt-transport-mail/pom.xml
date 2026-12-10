@@ -47,7 +47,8 @@
         <dependency>
             <groupId>commons-net</groupId>
             <artifactId>commons-net</artifactId>
-            <version>1.0.0</version>
+            <!-- Commons Net 3.9.0 requires Java 8 or later at runtime. -->
+            <version>3.9.0</version>
         </dependency>
     </dependencies>
 </project>

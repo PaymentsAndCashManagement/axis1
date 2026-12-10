@@ -72,7 +72,7 @@ public class JAFDataHandlerDeserializer extends DeserializerImpl {
         if (href != null) {
             Object ref = context.getObjectByRef(href);
             try{
-                ref = AttachmentUtils.getActivationDataHandler((org.apache.axis.Part)ref);
+                ref = AttachmentUtils.getDetachedActivationDataHandler((org.apache.axis.Part)ref);
             }catch(AxisFault e){;}
 
             setValue(ref);

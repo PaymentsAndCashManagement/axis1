@@ -59,7 +59,7 @@
             <artifactId>axis-rt-core</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <dependency>
+        <!--dependency>
             <groupId>${project.groupId}</groupId>
             <artifactId>axis-rt-databinding-castor</artifactId>
             <version>${project.version}</version>
@@ -68,7 +68,7 @@
             <groupId>${project.groupId}</groupId>
             <artifactId>axis-rt-databinding-xmlbeans</artifactId>
             <version>${project.version}</version>
-        </dependency>
+        </dependency-->
         <dependency>
             <groupId>${project.groupId}</groupId>
             <artifactId>axis-rt-jws</artifactId>
